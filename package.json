@@ -54,10 +54,10 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/StudentWeis/timestamp-converter"
+    "url": "https://github.com/weihyo/timestamp-converter"
   },
   "bugs": {
-    "url": "https://github.com/StudentWeis/timestamp-converter/issues"
+    "url": "https://github.com/weihyo/timestamp-converter/issues"
   },
-  "homepage": "https://github.com/StudentWeis/timestamp-converter#readme"
+  "homepage": "https://github.com/weihyo/timestamp-converter#readme"
 }
