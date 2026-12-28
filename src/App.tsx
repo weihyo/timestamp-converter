@@ -8,9 +8,8 @@ import './styles/App.css';
 const defaultTimestampUnit: TimestampUnit = 'milliseconds';
 
 const App: React.FC = () => {
-  const [timestampUnit, setTimestampUnit] = useState<TimestampUnit>(
-    defaultTimestampUnit,
-  );
+  const [timestampUnit, setTimestampUnit] =
+    useState<TimestampUnit>(defaultTimestampUnit);
   const [currentTimestamp, setCurrentTimestamp] = useState<number>(() =>
     getCurrentTimestamp(defaultTimestampUnit),
   );

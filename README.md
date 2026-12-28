@@ -199,9 +199,9 @@ _支持从 UTC-12 到 UTC+12 的所有时区_
 
 ```json
 {
-   "manifest_version": 3,
-   "name": "时间戳转换工具",
-   "version": "1.1.0"
+  "manifest_version": 3,
+  "name": "时间戳转换工具",
+  "version": "1.1.0"
 }
 ```
 
