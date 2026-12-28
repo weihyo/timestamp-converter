@@ -1,0 +1,74 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  actions-lint:
+    uses: weihyo/workflows/.github/workflows/actions-lint.yml@v1
+
+  check:
+    name: Check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type-check
+        run: npm run type-check
+
+      - name: Build
+        run: npm run build
+
+  gate:
+    name: CI
+    if: always()
+    needs: [actions-lint, check]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every CI job
+        shell: bash
+        env:
+          ACTIONS_LINT_RESULT: ${{ needs.actions-lint.result }}
+          CHECK_RESULT: ${{ needs.check.result }}
+        run: |
+          set -euo pipefail
+          failed=0
+          for check in \
+            "actions-lint:${ACTIONS_LINT_RESULT}" \
+            "check:${CHECK_RESULT}"; do
+            if [[ "${check#*:}" != success ]]; then
+              echo "Upstream job ${check%%:*} finished with '${check#*:}'." >&2
+              failed=1
+            fi
+          done
+          if (( failed != 0 )); then
+            exit 1
+          fi
+          echo "Passed all required CI jobs." >> "$GITHUB_STEP_SUMMARY"
